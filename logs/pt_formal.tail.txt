@@ -1,0 +1,3 @@
+FAILED tests/test_cain42_phase3_cluster14_invariants.py::test_cluster14_invariants_report_honestly
+1 failed, 176 passed, 7 warnings in 24.90s
+exit=1

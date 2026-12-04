@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+timeout: 300.0s
+timeout method: signal
+timeout func_only: False
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 634 items
+
+tests/test_cain42_bft_hardening.py ........................              [  3%]
+tests/test_cain42_byzantine_boundary.py ......                           [  4%]
+tests/test_cain42_byzantine_certificates.py ............                 [  6%]
+tests/test_cain42_byzantine_checkpoints.py ........                      [  7%]
+tests/test_cain42_byzantine_evidence.py .............................    [ 12%]
+tests/test_cain42_byzantine_evidence_verifier.py ............            [ 14%]
+tests/test_cain42_byzantine_framing.py ...                               [ 14%]
+tests/test_cain42_byzantine_health.py .........                          [ 16%]
+tests/test_cain42_byzantine_omega.py .........................           [ 20%]
+tests/test_cain42_byzantine_propagation.py ........                      [ 21%]
+tests/test_cain42_byzantine_rejoin.py .......                            [ 22%]
+tests/test_cain42_byzantine_swarm.py ............                        [ 24%]
+tests/test_cain42_byzantine_verifier.py .                                [ 24%]
+tests/test_cain42_evolution3_byzantine.py .........................      [ 28%]
+tests/test_cain42_l5_soak_and_verifier.py .....                          [ 29%]
+tests/test_cain42_pbft_anti_entropy.py ...                               [ 29%]
+tests/test_cain42_pbft_authorization.py ...............                  [ 32%]
+tests/test_cain42_pbft_crash_points.py ................................. [ 37%]
+.......................                                                  [ 41%]
+tests/test_cain42_pbft_evolution1.py ................................... [ 46%]
+...                                                                      [ 47%]
+tests/test_cain42_pbft_evolution2.py ................................... [ 52%]
+...                                                                      [ 52%]
+tests/test_cain42_pbft_evolution3.py ..........................          [ 57%]
+tests/test_cain42_pbft_evolution4_dag.py ............................... [ 61%]
+..                                                                       [ 62%]
+tests/test_cain42_pbft_evolution5.py .

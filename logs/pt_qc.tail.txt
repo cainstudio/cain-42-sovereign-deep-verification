@@ -1,0 +1,3 @@
+FAILED tests/test_pbft_qc_public_bundle.py::test_published_copies_are_identical_and_verifier_matches_source
+1 failed, 10 passed in 2.68s
+exit=1

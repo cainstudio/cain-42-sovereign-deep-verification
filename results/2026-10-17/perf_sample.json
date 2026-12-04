@@ -1,0 +1,20 @@
+{
+ "home": {
+  "n": 8,
+  "errors": 0,
+  "p50_ms": 2086,
+  "max_ms": 8717
+ },
+ "try": {
+  "n": 8,
+  "errors": 0,
+  "p50_ms": 1289,
+  "max_ms": 19704
+ },
+ "pbft_status": {
+  "n": 8,
+  "errors": 0,
+  "p50_ms": 2176,
+  "max_ms": 4577
+ }
+}

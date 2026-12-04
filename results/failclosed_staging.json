@@ -1,0 +1,22 @@
+{
+ "first": {
+  "code": 200,
+  "verdict": "BLOCKED",
+  "blocked": true,
+  "policy": [
+   "unavailable",
+   true
+  ],
+  "risk": [
+   "unavailable",
+   true
+  ]
+ },
+ "status_mode": {
+  "mode": "enforce",
+  "enforcing": null,
+  "enforce": null,
+  "opa_enforce": null
+ },
+ "fail_closed": true
+}

@@ -1,0 +1,35 @@
+{
+ "total_rows": 2777,
+ "by_source_and_state": {
+  "CAIN | Duplicate or overlapping entry": 12,
+  "CAIN | Implemented but incompletely tested": 2057,
+  "CAIN | Unknown": 261,
+  "KS | Implemented but incompletely tested": 9,
+  "MCP | Implemented and verified": 1,
+  "MCP | Implemented but incompletely tested": 39,
+  "PRD | Implemented and verified": 6,
+  "PRD | Implemented but incompletely tested": 89,
+  "PRD | Partially implemented": 72,
+  "PRD | Planned": 8,
+  "REG | Duplicate or overlapping entry": 18,
+  "SVC | Implemented but incompletely tested": 105,
+  "TOP | Duplicate or overlapping entry": 100
+ },
+ "by_state": {
+  "Implemented and verified": 7,
+  "Implemented but incompletely tested": 2299,
+  "Planned": 8,
+  "Partially implemented": 72,
+  "Duplicate or overlapping entry": 130,
+  "Unknown": 261
+ },
+ "by_source": {
+  "PRD": 175,
+  "SVC": 105,
+  "TOP": 100,
+  "REG": 18,
+  "MCP": 40,
+  "KS": 9,
+  "CAIN": 2330
+ }
+}

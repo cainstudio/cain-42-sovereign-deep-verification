@@ -1,0 +1,64 @@
+VALID    checkpoint-0000.json  t=   0.00 h  height  45156  48 certificates verified
+VALID    checkpoint-0001.json  t=   1.00 h  height  45671  48 certificates verified
+VALID    checkpoint-0002.json  t=   2.00 h  height  46185  48 certificates verified
+VALID    checkpoint-0003.json  t=   3.01 h  height  46702  48 certificates verified
+VALID    checkpoint-0004.json  t=   4.01 h  height  47215  48 certificates verified
+VALID    checkpoint-0005.json  t=   5.01 h  height  47724  48 certificates verified
+VALID    checkpoint-0006.json  t=   6.01 h  height  48238  48 certificates verified
+VALID    checkpoint-0007.json  t=   7.01 h  height  48753  48 certificates verified
+VALID    checkpoint-0008.json  t=   8.02 h  height  49270  48 certificates verified
+VALID    checkpoint-0009.json  t=   9.02 h  height  49787  48 certificates verified
+VALID    checkpoint-0010.json  t=  10.02 h  height  50302  48 certificates verified
+VALID    checkpoint-0011.json  t=  11.02 h  height  50817  48 certificates verified
+VALID    checkpoint-0012.json  t=  12.02 h  height  51205  48 certificates verified
+VALID    checkpoint-0013.json  t=  13.02 h  height  51668  48 certificates verified
+VALID    checkpoint-0014.json  t=  14.02 h  height  52184  48 certificates verified
+VALID    checkpoint-0015.json  t=  15.02 h  height  52697  48 certificates verified
+VALID    checkpoint-0016.json  t=  16.10 h  height  53187  48 certificates verified
+VALID    checkpoint-0017.json  t=  17.10 h  height  53623  48 certificates verified
+VALID    checkpoint-0018.json  t=  18.11 h  height  54067  48 certificates verified
+VALID    checkpoint-0019.json  t=  19.11 h  height  54510  48 certificates verified
+VALID    checkpoint-0020.json  t=  20.11 h  height  54953  48 certificates verified
+VALID    checkpoint-0021.json  t=  21.06 h  height  55167  48 certificates verified
+VALID    checkpoint-0022.json  t=  22.03 h  height  55656  48 certificates verified
+VALID    checkpoint-0023.json  t=  23.03 h  height  56148  48 certificates verified
+VALID    checkpoint-0024.json  t=  24.04 h  height  56612  48 certificates verified
+VALID    checkpoint-0025.json  t=  25.04 h  height  56920  48 certificates verified
+VALID    checkpoint-0026.json  t=  26.09 h  height  57160  48 certificates verified
+VALID    checkpoint-0027.json  t=  27.18 h  height  57297  48 certificates verified
+VALID    checkpoint-0028.json  t=  28.05 h  height  57503  48 certificates verified
+VALID    checkpoint-0029.json  t=  29.04 h  height  57861  48 certificates verified
+VALID    checkpoint-0030.json  t=  30.05 h  height  58338  48 certificates verified
+VALID    checkpoint-0031.json  t=  31.05 h  height  58825  48 certificates verified
+VALID    checkpoint-0032.json  t=  32.05 h  height  59323  48 certificates verified
+VALID    checkpoint-0033.json  t=  33.05 h  height  59826  48 certificates verified
+VALID    checkpoint-0034.json  t=  34.05 h  height  60320  48 certificates verified
+VALID    checkpoint-0035.json  t=  35.05 h  height  60812  48 certificates verified
+VALID    checkpoint-0036.json  t=  36.05 h  height  61288  48 certificates verified
+VALID    checkpoint-0037.json  t=  37.06 h  height  61753  48 certificates verified
+VALID    checkpoint-0038.json  t=  38.06 h  height  62203  48 certificates verified
+VALID    checkpoint-0039.json  t=  39.06 h  height  62634  48 certificates verified
+VALID    checkpoint-0040.json  t=  40.07 h  height  63068  48 certificates verified
+VALID    checkpoint-0041.json  t=  41.08 h  height  63496  48 certificates verified
+VALID    checkpoint-0042.json  t=  42.07 h  height  63867  48 certificates verified
+VALID    checkpoint-0043.json  t=  43.07 h  height  64242  48 certificates verified
+VALID    checkpoint-0044.json  t=  44.08 h  height  64603  48 certificates verified
+VALID    checkpoint-0045.json  t=  45.08 h  height  64878  48 certificates verified
+VALID    checkpoint-0046.json  t=  46.09 h  height  65162  48 certificates verified
+VALID    checkpoint-0047.json  t=  47.19 h  height  65380  48 certificates verified
+VALID    checkpoint-0048.json  t=  48.11 h  height  65576  48 certificates verified
+VALID    checkpoint-0049.json  t=  49.19 h  height  65748  48 certificates verified
+VALID    checkpoint-0050.json  t=  50.26 h  height  65930  48 certificates verified
+INVALID  checkpoint-0051.json  t=  51.16 h  height  66098  48 certificates verified
+    - authorization: malformed: KeyError: 'body'
+    - MCPGate allow proof invalid or not ALLOW
+    - replay was not refused as AUTHORIZATION_REPLAY
+INVALID  checkpoint-0052.json  t=  52.11 h  height  66317  48 certificates verified
+    - authorization: malformed: KeyError: 'body'
+    - MCPGate allow proof invalid or not ALLOW
+    - replay was not refused as AUTHORIZATION_REPLAY
+VALID    checkpoint-0053.json  t=  53.11 h  height  66605  48 certificates verified
+VALID    checkpoint-0054.json  t=  54.11 h  height  67001  48 certificates verified
+
+counters: {'allow': 20412, 'anomalies': 0, 'cached_replies': 0, 'check_errors': 1199, 'checkpoints': 54, 'checks': 20888, 'dag_submits': 0, 'deny': 1408, 'divergences': 0, 'errors': 269, 'fault_command_failures': 2012, 'faults': 138, 'requests': 21820, 'restarts': 138, 'view_changes_seen': 1760}
+VERDICT: FAIL

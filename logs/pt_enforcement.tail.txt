@@ -1,0 +1,3 @@
+FAILED tests/test_cain_trust_kernel.py::test_mcpgate_transparent_interceptor_with_capability
+1 failed, 573 passed in 32.10s
+exit=1

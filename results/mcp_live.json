@@ -1,0 +1,79 @@
+{
+ "init": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "capabilities": {
+    "experimental": {},
+    "prompts": {
+     "listChanged": false
+    },
+    "resources": {
+     "listChanged": false,
+     "subscribe": false
+    },
+    "tools": {
+     "listChanged": false
+    }
+   },
+   "instructions": "Governance, compliance, agent-identity, and ML-engineering tools from CAIN Studio Platform (https://cainstudio.online). list_services and get_pricing need no key. classify_eu_ai_act_risk is free, rate-limited per caller. Every other tool requires an X-API-Key header on this MCP connection -- get one at https://cainstudio.online/#pricing.",
+   "protocolVersion": "2025-06-18",
+   "serverInfo": {
+    "name": "cain-studio-platform",
+    "version": "1.0.0"
+   }
+  }
+ },
+ "n_tools": 39,
+ "tools": [
+  "list_services",
+  "get_pricing",
+  "classify_eu_ai_act_risk",
+  "score_guardian_agent_capabilities",
+  "issue_content_provenance_manifest",
+  "verify_content_provenance_manifest",
+  "mint_agent_identity_token",
+  "verify_agent_identity_token",
+  "verify_rag_response",
+  "analyze_ab_test",
+  "get_account",
+  "get_usage_summary",
+  "call_service",
+  "get_trust_health",
+  "get_agent_health",
+  "list_agent_runs",
+  "get_run_timeline",
+  "get_run_trajectory",
+  "get_causal_chain",
+  "search_observability",
+  "get_security_events",
+  "observability_events",
+  "observability_event",
+  "observability_timeline",
+  "observability_agents",
+  "observability_decisions",
+  "observability_decision",
+  "observability_evidence",
+  "compliance_status",
+  "compliance_frameworks",
+  "compliance_framework",
+  "compliance_controls",
+  "compliance_control",
+  "compliance_assess",
+  "compliance_findings",
+  "compliance_finding",
+  "compliance_posture",
+  "compliance_evidence",
+  "compliance_audit"
+ ],
+ "unknown": {
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+   "code": -32601,
+   "message": "Method not found",
+   "data": "no/such"
+  }
+ },
+ "call_list_services": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"text\": \"{\\n  \\\"services\\\": [\\n    {\\n      \\\"slug\\\": \\\"a2a-guard\\\",\\n      \\\"description\\\": \\\"Agent Card signing, replay protection, and capability-drift detection for the A2A protocol.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"action-firewall\\\",\\n      \\\"description\\\": \\\"Z3-backed, fails-closed policy verification for GUI/OS-level agent action sequences.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"ActionProof\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"actionproof\\\",\\n      \\\"description\\\": \\\"Z3 verification of a submitted agent plan before it runs (the ActionProof stage). Listed in the catalog but not deployed on this host: calls answer 503.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"ActionProof\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"adversarial-fuzzer\\\",\\n      \\\"description\\\": \\\"Real generational prompt-mutation red-teaming against an HTTP model endpoint you supply. Targets are restricted to public addresses (no probing internal infrastructure); scoring is a documented refusal-phrase heuristic, not a verified jailbreak oracle.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"agent-debugger\\\",\\n      \\\"description\\\": \\\"Agent behavior monitoring and trace inspection.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"agent-id\\\",\\n      \\\"description\\\": \\\"Signed, short-lived agent-identity delegation tokens -- who authorized which agent to do wh"
+}

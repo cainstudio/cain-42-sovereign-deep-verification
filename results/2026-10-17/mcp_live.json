@@ -1,0 +1,1069 @@
+{
+ "at": "2026-10-17",
+ "init": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+   "capabilities": {
+    "experimental": {},
+    "prompts": {
+     "listChanged": false
+    },
+    "resources": {
+     "listChanged": false,
+     "subscribe": false
+    },
+    "tools": {
+     "listChanged": false
+    }
+   },
+   "instructions": "Governance, compliance, agent-identity, and ML-engineering tools from CAIN Studio Platform (https://cainstudio.online). list_services and get_pricing need no key. classify_eu_ai_act_risk is free, rate-limited per caller. Every other tool requires an X-API-Key header on this MCP connection -- get one at https://cainstudio.online/#pricing.",
+   "protocolVersion": "2025-06-18",
+   "serverInfo": {
+    "name": "cain-studio-platform",
+    "version": "1.0.0"
+   }
+  }
+ },
+ "n_tools": 40,
+ "tools": [
+  "list_services",
+  "get_pricing",
+  "classify_eu_ai_act_risk",
+  "score_guardian_agent_capabilities",
+  "issue_content_provenance_manifest",
+  "verify_content_provenance_manifest",
+  "mint_agent_identity_token",
+  "verify_agent_identity_token",
+  "verify_rag_response",
+  "analyze_ab_test",
+  "get_account",
+  "get_usage_summary",
+  "call_service",
+  "get_trust_health",
+  "get_anomalies",
+  "get_agent_health",
+  "list_agent_runs",
+  "get_run_timeline",
+  "get_run_trajectory",
+  "get_causal_chain",
+  "search_observability",
+  "get_security_events",
+  "observability_events",
+  "observability_event",
+  "observability_timeline",
+  "observability_agents",
+  "observability_decisions",
+  "observability_decision",
+  "observability_evidence",
+  "compliance_status",
+  "compliance_frameworks",
+  "compliance_framework",
+  "compliance_controls",
+  "compliance_control",
+  "compliance_assess",
+  "compliance_findings",
+  "compliance_finding",
+  "compliance_posture",
+  "compliance_evidence",
+  "compliance_audit"
+ ],
+ "unknown": {
+  "jsonrpc": "2.0",
+  "id": 3,
+  "error": {
+   "code": -32601,
+   "message": "Method not found",
+   "data": "no/such"
+  }
+ },
+ "call_list_services": "{\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"text\": \"{\\n  \\\"services\\\": [\\n    {\\n      \\\"slug\\\": \\\"a2a-guard\\\",\\n      \\\"description\\\": \\\"Agent Card signing, replay protection, and capability-drift detection for the A2A protocol.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"action-firewall\\\",\\n      \\\"description\\\": \\\"Z3-backed, fails-closed policy verification for GUI/OS-level agent action sequences.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"ActionProof\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"actionproof\\\",\\n      \\\"description\\\": \\\"Z3 verification of a submitted agent plan before it runs (the ActionProof stage). Listed in the catalog but not deployed on this host: calls answer 503.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"ActionProof\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"adversarial-fuzzer\\\",\\n      \\\"description\\\": \\\"Real generational prompt-mutation red-teaming against an HTTP model endpoint you supply. Targets are restricted to public addresses (no probing internal infrastructure); scoring is a documented refusal-phrase heuristic, not a verified jailbreak oracle.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"agent-debugger\\\",\\n      \\\"description\\\": \\\"Agent behavior monitoring and trace inspection.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"agent-id\\\",\\n      \\\"description\\\": \\\"Signed, short-lived agent-identity delegation tokens -- who authorized which agent to do what, verifiable without a round trip. Matches the OAuth2.1/SPIFFE-shaped candidate standards NIST's NCCoE named for agent identity in Feb 2026.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"agent-marketplace\\\",\\n      \\\"description\\\": \\\"Agent discovery, publishing, and compliance review.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Commerce & distribution\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"arbitrage\\\",\\n      \\\"description\\\": \\\"Real-time market arbitrage detection.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"attestation\\\",\\n      \\\"description\\\": \\\"Create, fetch and verify attestation proofs for CAIN decisions (served by the gateway itself under /fabric/deployment/attestation/).\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"autonomous-task-engine\\\",\\n      \\\"description\\\": \\\"Multi-step task orchestration with retries.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"bias-detector\\\",\\n      \\\"description\\\": \\\"Statistical bias and fairness auditing.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"blizzard-governance\\\",\\n      \\\"description\\\": \\\"Weighted voting with pre-commit outcome preview, live regulatory compliance checks on proposals, and a signed audit trail.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Governance\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainaccounts\\\",\\n      \\\"description\\\": \\\"Real accounts, bot-proofed signup, interactive profiles, and messaging.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainbench\\\",\\n      \\\"description\\\": \\\"Agent regression benchmarking-as-a-service: run a fixed task suite, diff any two runs, find real regressions with concrete before/after evidence.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainbudget\\\",\\n      \\\"description\\\": \\\"Per-principal spend budgets (day / month / total windows) with atomic, fail-closed reservations, idempotent retries and a signed receipt for every allow and deny.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Authorization\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"caindrift\\\",\\n      \\\"description\\\": \\\"Detect meaningful changes in agents, models, tools, policies, and compliance state before drift becomes an incident. Creates baselines, observes current state, compares against baseline, detects drift, classifies severity, and preserves evidence. Statistical methods include PSI, Jensen-Shannon, KS test, chi-square, and mean/variance shift. Integrates with CAIN Evidence, Observability, and Compliance. Does NOT invent baselines -- caller supplies observed state and configuration.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"caingovern\\\",\\n      \\\"description\\\": \\\"Multi-tenant policy gateway: real OPA-backed authorization, shadow/enforce rollout, and real endpoint health monitoring with webhook alerting.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"caingrid\\\",\\n      \\\"description\\\": \\\"Real physics-based distributed energy grid balancing, forecasting, and battery storage optimization.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainloan\\\",\\n      \\\"description\\\": \\\"Loan application intake and review: submit an application, list and fetch applications, and summary statistics.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainpay\\\",\\n      \\\"description\\\": \\\"Card-style spend authorization for agent purchases: merchant allow/deny lists, per-transaction and daily caps, human approval above a threshold, hold/capture/void/refund, hash-chained ledger. Authorizes and records; it does not move real money.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Authorization\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainroute\\\",\\n      \\\"description\\\": \\\"Real Dijkstra-based agentic logistics dispatch and inventory shortage prediction.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainschema\\\",\\n      \\\"description\\\": \\\"Structured LLM output validator-as-a-service: real JSON Schema validation with field-level diffs, real extraction-from-prose fallback, and batch reliability-rate reporting.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"cainwitness\\\",\\n      \\\"description\\\": \\\"Audit-as-a-Service: real static fabrication detection plus live differential testing, graded REAL/PARTIAL/STUB/UNKNOWN.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"causal-intelligence\\\",\\n      \\\"description\\\": \\\"Root-cause and downstream-effect analysis for CAIN-governed decisions. Identifies originating decision, policy conditions, and authority conditions that contributed to an observed outcome. Does NOT claim causal certainty from correlation alone -- explicitly labels correlation vs causation and discloses confidence levels.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"causal-network\\\",\\n      \\\"description\\\": \\\"Granger causality, convergent cross mapping, spatio-temporal causal graph construction, and do-calculus counterfactual queries over a structural causal model.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"compliance-engine\\\",\\n      \\\"description\\\": \\\"Automated compliance checks (EU AI Act, SOX, HIPAA).\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"contamination-scanner\\\",\\n      \\\"description\\\": \\\"Membership-inference-style verbatim-recall probing for eval-data leakage.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"content-provenance\\\",\\n      \\\"description\\\": \\\"Signed AI-generated-content disclosure manifests for EU AI Act Article 50 transparency. Issues and verifies labels; does not claim to detect unlabeled AI-generated content -- that isn't a reliable capability.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"context-health\\\",\\n      \\\"description\\\": \\\"Redundancy/staleness/omission audit for an agent's live context window.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"counterfactual-intelligence\\\",\\n      \\\"description\\\": \\\"Deterministic what-if analysis for CAIN-governed decisions. Reconstructs observed causal chains from real evidence records, applies counterfactual interventions (decision change, action removal, identity change, policy version change), and computes predicted alternative outcomes with risk/impact deltas. Simulation-only: would_execute is always False. Evidence-based: requires original decision_id or evidence_id for chain reconstruction. Does NOT execute real actions, make MCP calls, or mutate state.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"crucible\\\",\\n      \\\"description\\\": \\\"Deployment gate: scores a model's predictions against knowledge-graph ground truth you've recorded and runs a labeled sample through bias-detector's fairness math. Requires you to supply the ground-truth entities and labeled records -- there is no ambient benchmark it invents on your behalf.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"decision-intelligence\\\",\\n      \\\"description\\\": \\\"Complete causal decision intelligence, post-decision evaluation, outcome verification, and lessons learned analysis for CAIN-governed decisions.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"derivation-copilot\\\",\\n      \\\"description\\\": \\\"Independent, graded verification of math derivations -- never trusts the engine that produced the answer.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"echoworkforce\\\",\\n      \\\"description\\\": \\\"Voice AI employee workforce: multi-agent call handling, SQLite-persisted sessions/transcripts, and real Twilio/OpenAI TTS integration (fails loudly, not with fake audio, when telephony credentials aren't configured).\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"edge-optimizer\\\",\\n      \\\"description\\\": \\\"Edge deployment optimization.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"experimentation-notebook\\\",\\n      \\\"description\\\": \\\"Statistical A/B test analysis for AI experiments.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Platform operations\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"feedback-engine\\\",\\n      \\\"description\\\": \\\"Validates production-failure reports (rejects empty prompts, identical actual/expected pairs, and exact duplicates) into a real queryable training corpus, with list, stats, and NDJSON export endpoints.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Platform operations\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"guardian-scorecard\\\",\\n      \\\"description\\\": \\\"Deterministic self-assessment against Gartner's Guardian Agent capabilities (visibility, continuous assurance, runtime enforcement) -- a real score and gap list from your own answers, not a model guess.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Governance\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"hallucination-firewall\\\",\\n      \\\"description\\\": \\\"Self-consistency disagreement scoring for ungrounded LLM outputs.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"human-in-loop\\\",\\n      \\\"description\\\": \\\"Human review and escalation queue for agent decisions.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Authorization\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"knowledge-graph\\\",\\n      \\\"description\\\": \\\"Centralized reasoning and knowledge graph store.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Memory, retrieval & knowledge\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"latent-inspector\\\",\\n      \\\"description\\\": \\\"Streams model embeddings over a WebSocket (routed through /ws/latent-inspector/... on this gateway, not the REST proxy) and projects them to 2D with an incrementally refit PCA, one bounded session per model_id.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Observability\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"legal-auditor\\\",\\n      \\\"description\\\": \\\"Deterministic document compliance checks (PII, retention, jurisdiction clauses) and EU AI Act risk-tier classification. No legal precedent database is connected -- precedent search honestly returns empty rather than inventing case law.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"lexisguardian\\\",\\n      \\\"description\\\": \\\"Who decided, under what mandate, with what dissent: decisions outside a mandate's scope, holders or quorum are refused; dissent is stored verbatim in a hash-chained register.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Governance\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"mcts-engine\\\",\\n      \\\"description\\\": \\\"Decision-search primitives for agent planning: MCTS, bandits, minimax, policy gradient.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"memory-integrity\\\",\\n      \\\"description\\\": \\\"Provenance/contradiction scoring for long-term agent memory writes.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"memorymesh\\\",\\n      \\\"description\\\": \\\"Persistent agent memory with Okapi BM25 retrieval; instruction-injection text is quarantined and never returned by search unless asked for.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Memory, retrieval & knowledge\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"metacognitive-enhancer\\\",\\n      \\\"description\\\": \\\"Deterministic cognitive-bias and reasoning-quality auditor for LLM/agent outputs.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"model-compressor\\\",\\n      \\\"description\\\": \\\"Model quantization and edge compilation.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"multi-agent-failure-tracer\\\",\\n      \\\"description\\\": \\\"Attributes a multi-agent task's terminal failure to the specific agent/step that caused it, via real do-calculus counterfactual queries.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"nexusmind\\\",\\n      \\\"description\\\": \\\"Shared knowledge graph for a customer's agents: facts with sources and confidence, conflict detection for functional predicates, entity and shortest-path queries.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Memory, retrieval & knowledge\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"observability\\\",\\n      \\\"description\\\": \\\"Metrics, tracing, and logging across the platform.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Observability\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"omegarouter\\\",\\n      \\\"description\\\": \\\"Model routing: picks a model per request from your own capability, cost, latency and quality constraints, explains every exclusion, and circuit-breaks failing models. Routing only.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"pii-redactor\\\",\\n      \\\"description\\\": \\\"Regex-based PII and secrets redaction for logs and data pipelines.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"quorum-i18n\\\",\\n      \\\"description\\\": \\\"Localization, GDPR compliance, and regional pricing for AI infrastructure products.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"quorum-oaas\\\",\\n      \\\"description\\\": \\\"Outcome-as-a-Service pricing layer for the QUORUM platform.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Commerce & distribution\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"rag-verifier\\\",\\n      \\\"description\\\": \\\"Source hygiene and citation validation for RAG pipelines.\\\",\\n      \\\"starter\\\": true,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"secops-patcher\\\",\\n      \\\"description\\\": \\\"Vulnerability detection and automated patching.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"sentinel\\\",\\n      \\\"description\\\": \\\"Anomaly detection and forecasting for AI agent fleets and MCP servers -- per-source, per-metric rolling baselines with a fleet-wide health rollup.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"shadow-agent-scanner\\\",\\n      \\\"description\\\": \\\"CI-native static scanner: LLM/agent/MCP surface area (Agent Bill of Materials) plus OWASP-style vulnerability detection, both via real ast parsing, in one report per commit.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"sparselogic-compiler\\\",\\n      \\\"description\\\": \\\"Synthesizes SparseLogic hardware kernels for a chosen target; lists the supported targets.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"spatial-synthesizer\\\",\\n      \\\"description\\\": \\\"3D scene synthesis.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"stcn\\\",\\n      \\\"description\\\": \\\"Spatio-temporal causal network research platform: analyze and simulate causal structure, with a benchmark and architecture description.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Reasoning, planning & orchestration\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"swarm-orchestrator\\\",\\n      \\\"description\\\": \\\"Turns a node/edge agent graph into real Kubernetes NetworkPolicy microsegmentation, scoped to a dedicated cain-swarms namespace via a restricted ServiceAccount that cannot touch any other namespace or resource kind.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Execution Enforcement\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"synthetic-fine-tuner\\\",\\n      \\\"description\\\": \\\"Multi-type synthetic training data generation.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-coder\\\",\\n      \\\"description\\\": \\\"Autonomous coding-agent daemon: real tool-calling loop with reflexive self-correction and skill accumulation, sandboxed per session.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-evolve\\\",\\n      \\\"description\\\": \\\"LLM-driven iterative code improvement with a real syntax gate (ast.parse), not behavioral verification.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-rag\\\",\\n      \\\"description\\\": \\\"Retrieval-augmented generation store: create collections, ingest documents, query them, and inspect stored chunks.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Memory, retrieval & knowledge\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-redteam\\\",\\n      \\\"description\\\": \\\"Runs red-team test jobs against a target by attack category; lists categories and past jobs.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-shield\\\",\\n      \\\"description\\\": \\\"Inline, real-time regex/heuristic firewall for prompt injection, jailbreak, PII-request, and code-injection patterns.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Execution Enforcement\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-vectorsearch\\\",\\n      \\\"description\\\": \\\"Real HNSW graph-based approximate-nearest-neighbor vector search, multi-namespace.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Memory, retrieval & knowledge\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talos-verify\\\",\\n      \\\"description\\\": \\\"Z3-backed formal verification: bounded equivalence proofs and algebraic property proofs for SparseLogic hardware kernels (HASH/LFSR/MACC/DSP/BRAM/FOLD).\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosai-quantize\\\",\\n      \\\"description\\\": \\\"Weight-matrix quantization (symmetric/asymmetric/per-channel), activation calibration, and magnitude-based pruning analysis.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscode-migrate\\\",\\n      \\\"description\\\": \\\"Multi-language source migration engine (COBOL/Java/JS/SQL/Python) with dependency scanning and migration report generation.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscode-review\\\",\\n      \\\"description\\\": \\\"AI-powered code quality: metrics, complexity, issues, and A\\u2013F grade.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscode-security\\\",\\n      \\\"description\\\": \\\"AST-based static security scanner for Python source: SQL/command injection, eval/exec misuse, hardcoded secrets, insecure deserialization, path traversal, XXE, weak crypto, and insecure randomness.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-audit\\\",\\n      \\\"description\\\": \\\"Scans submitted source code against cryptography-misuse rules; lists the rules.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-keymgmt\\\",\\n      \\\"description\\\": \\\"Enterprise key lifecycle management: AES-256 and Ed25519 key generation, versioned rotation, revocation, expiry tracking, and an immutable audit log.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-mesh\\\",\\n      \\\"description\\\": \\\"Node identities, shared-secret derivation, and message encryption/decryption between nodes.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-pqc\\\",\\n      \\\"description\\\": \\\"Real LWE key exchange, Lamport hash-based signatures, and a heuristic Kyber-style security-level estimator.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Identity\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-store\\\",\\n      \\\"description\\\": \\\"Per-tenant encrypted key-value store: put, get, delete, list key hashes, and export the tenant's vault.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloscrypt-vault\\\",\\n      \\\"description\\\": \\\"Key-pair generation and encrypt/decrypt operations.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosdata-quality\\\",\\n      \\\"description\\\": \\\"Real statistical data-quality scoring: completeness, uniqueness, validity, timeliness, and consistency, at both column and dataset level.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosdev-archdiff\\\",\\n      \\\"description\\\": \\\"Architecture snapshots and diffs of a codebase: dependency matrix and complexity trend.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosdev-refactor\\\",\\n      \\\"description\\\": \\\"Finds refactoring issues and dead code; applies transforms and extract-method refactorings.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosdoc-contract\\\",\\n      \\\"description\\\": \\\"Contract analysis: summary, risk clauses, obligations, parties and key dates.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosfin-earningsai\\\",\\n      \\\"description\\\": \\\"Earnings-call and SEC-filing analysis: transcript analysis and comparison, filing analysis, guidance extraction.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosfin-statarb\\\",\\n      \\\"description\\\": \\\"Statistical (pairs) arbitrage signal generator: cointegration testing, rolling z-score mean-reversion signals, and universe-wide pair screening.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Industry applications\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosguard-intel\\\",\\n      \\\"description\\\": \\\"Threat-intelligence tooling: indicator enrichment and correlation, feed scoring, artifact hunting.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosguard-logiq\\\",\\n      \\\"description\\\": \\\"Log analysis: parse logs, cluster patterns, detect anomalies, extract indicators of compromise, summarize.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosguard-siem\\\",\\n      \\\"description\\\": \\\"Real event correlation engine: ingest events, define time-windowed correlation rules, query and correlate against the event store.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloslegal-caselaw\\\",\\n      \\\"description\\\": \\\"Case-law tooling: precedent search, citation graph, IRAC extraction and text analysis.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Policy\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"taloslogic-proof\\\",\\n      \\\"description\\\": \\\"Propositional-logic parsing, CNF conversion, truth-table evaluation, and resolution-refutation proof search.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosops-governance\\\",\\n      \\\"description\\\": \\\"Multi-agent/multi-stakeholder voting and consensus: plurality, approval, ranked-choice (IRV), and quadratic voting, plus liquid-democracy delegation.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Governance\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"talosops-selfheal\\\",\\n      \\\"description\\\": \\\"AIOps diagnostics: health scoring, failure classification, recovery runbooks, MTTR estimation for AI agent/MCP-server infrastructure.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Observability\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"tee-verifier\\\",\\n      \\\"description\\\": \\\"Verify hardware attestation from YOUR enclaves: AWS Nitro Enclaves documents and AMD SEV-SNP reports, checked against pinned AWS and AMD roots (signature, chain, chip and TCB binding, freshness, PCR/measurement policy). Signed results. CAIN's own servers are not hardware-attested.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Security\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"topological-data-analysis\\\",\\n      \\\"description\\\": \\\"Persistent homology (Betti numbers) via Vietoris-Rips complexes.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"training-sandbox\\\",\\n      \\\"description\\\": \\\"Isolated environments for agent training runs.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"trajectorygate\\\",\\n      \\\"description\\\": \\\"Deterministic redundancy/waste/risk grading of a successful agent trajectory.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"trust-state-engine\\\",\\n      \\\"description\\\": \\\"Continuous dynamic evidence-backed trust scoring and real-time principal risk evaluation across the complete CAIN trust control plane.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Risk\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"vericoding-gate\\\",\\n      \\\"description\\\": \\\"Formally verifies a code diff's equivalence or contract compliance via real Z3 SMT solving.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"veritasengine\\\",\\n      \\\"description\\\": \\\"Deterministic verification of outputs and claims (JSON Schema, exact arithmetic, SHA-256, code syntax, quotes against a source); VERIFIED only if every check passes; signed receipts.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Verification\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"visual-ide\\\",\\n      \\\"description\\\": \\\"Interactive visual development environment.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Build & ship code\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"weight-alchemist\\\",\\n      \\\"description\\\": \\\"Real weighted-average merging of uploaded safetensors checkpoints -- linear interpolation over matching tensors, the same baseline method mergekit ships. No SLERP/TIES, no training; keys missing from any source or with mismatched shapes are excluded and reported, never guessed.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Model & ML infrastructure\\\",\\n      \\\"tier\\\": \\\"workload\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    },\\n    {\\n      \\\"slug\\\": \\\"zkproofvault\\\",\\n      \\\"description\\\": \\\"HMAC-SHA256 commit-reveal scheme for auditable agent-action commitments.\\\",\\n      \\\"starter\\\": false,\\n      \\\"domain\\\": \\\"Evidence\\\",\\n      \\\"tier\\\": \\\"fabric\\\",\\n      \\\"available\\\": true,\\n      \\\"status\\\": \\\"live\\\"\\n    }\\n  ],\\n  \\\"availability\\\": {\\n    \\\"available\\\": 105,\\n    \\\"total\\\": 105,\\n    \\\"measured\\\": \\\"TCP probe from this gateway every 60 s; see service_health.py\\\"\\n  }\\n}\", \"type\": \"text\"}], \"isError\": false}}",
+ "tool_schemas": [
+  {
+   "description": "List every service behind CAIN Studio Platform, with real descriptions and which are included in the Starter tier. No API key required.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "list_servicesArguments"
+   },
+   "name": "list_services"
+  },
+  {
+   "description": "The real subscription tiers and per-call metered rate card, computed live from the same numbers used to bill customers. No API key required.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "get_pricingArguments"
+   },
+   "name": "get_pricing"
+  },
+  {
+   "description": "Deterministically classify an AI system's EU AI Act risk tier from its declared characteristics (Article 5 prohibited practices, Annex III high-risk domains, Article 50 transparency triggers). No model call, no randomness. Free and rate-limited per caller -- no API key required.",
+   "inputSchema": {
+    "properties": {
+     "uses_subliminal_or_manipulative_techniques": {
+      "default": false,
+      "title": "Uses Subliminal Or Manipulative Techniques",
+      "type": "boolean"
+     },
+     "exploits_vulnerable_group": {
+      "default": false,
+      "title": "Exploits Vulnerable Group",
+      "type": "boolean"
+     },
+     "performs_social_scoring_by_public_authority": {
+      "default": false,
+      "title": "Performs Social Scoring By Public Authority",
+      "type": "boolean"
+     },
+     "realtime_biometric_id_in_public_by_law_enforcement": {
+      "default": false,
+      "title": "Realtime Biometric Id In Public By Law Enforcement",
+      "type": "boolean"
+     },
+     "infers_sensitive_biometric_categories": {
+      "default": false,
+      "title": "Infers Sensitive Biometric Categories",
+      "type": "boolean"
+     },
+     "individual_predictive_policing_from_profiling_only": {
+      "default": false,
+      "title": "Individual Predictive Policing From Profiling Only",
+      "type": "boolean"
+     },
+     "scrapes_facial_images_untargeted": {
+      "default": false,
+      "title": "Scrapes Facial Images Untargeted",
+      "type": "boolean"
+     },
+     "emotion_recognition_in_workplace_or_school": {
+      "default": false,
+      "title": "Emotion Recognition In Workplace Or School",
+      "type": "boolean"
+     },
+     "used_in_biometric_id": {
+      "default": false,
+      "title": "Used In Biometric Id",
+      "type": "boolean"
+     },
+     "used_in_critical_infrastructure": {
+      "default": false,
+      "title": "Used In Critical Infrastructure",
+      "type": "boolean"
+     },
+     "used_in_education_admission_or_assessment": {
+      "default": false,
+      "title": "Used In Education Admission Or Assessment",
+      "type": "boolean"
+     },
+     "used_in_employment_decisions": {
+      "default": false,
+      "title": "Used In Employment Decisions",
+      "type": "boolean"
+     },
+     "used_in_essential_services_access": {
+      "default": false,
+      "title": "Used In Essential Services Access",
+      "type": "boolean"
+     },
+     "used_in_law_enforcement": {
+      "default": false,
+      "title": "Used In Law Enforcement",
+      "type": "boolean"
+     },
+     "used_in_migration_asylum_border": {
+      "default": false,
+      "title": "Used In Migration Asylum Border",
+      "type": "boolean"
+     },
+     "used_in_justice_or_elections": {
+      "default": false,
+      "title": "Used In Justice Or Elections",
+      "type": "boolean"
+     },
+     "interacts_directly_with_natural_persons": {
+      "default": false,
+      "title": "Interacts Directly With Natural Persons",
+      "type": "boolean"
+     },
+     "generates_synthetic_audio_image_video_text": {
+      "default": false,
+      "title": "Generates Synthetic Audio Image Video Text",
+      "type": "boolean"
+     }
+    },
+    "type": "object",
+    "title": "classify_eu_ai_act_riskArguments"
+   },
+   "name": "classify_eu_ai_act_risk"
+  },
+  {
+   "description": "Score your own agent setup against Gartner's Guardian Agent capabilities (visibility, continuous assurance, runtime enforcement) -- a real score and gap list from your answers, not a model guess. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "logs_every_agent_action": {
+      "default": false,
+      "title": "Logs Every Agent Action",
+      "type": "boolean"
+     },
+     "per_agent_identity_tracking": {
+      "default": false,
+      "title": "Per Agent Identity Tracking",
+      "type": "boolean"
+     },
+     "centralized_audit_trail": {
+      "default": false,
+      "title": "Centralized Audit Trail",
+      "type": "boolean"
+     },
+     "real_time_dashboard": {
+      "default": false,
+      "title": "Real Time Dashboard",
+      "type": "boolean"
+     },
+     "periodic_policy_reevaluation": {
+      "default": false,
+      "title": "Periodic Policy Reevaluation",
+      "type": "boolean"
+     },
+     "automated_drift_detection": {
+      "default": false,
+      "title": "Automated Drift Detection",
+      "type": "boolean"
+     },
+     "automated_red_team_testing": {
+      "default": false,
+      "title": "Automated Red Team Testing",
+      "type": "boolean"
+     },
+     "incident_response_plan": {
+      "default": false,
+      "title": "Incident Response Plan",
+      "type": "boolean"
+     },
+     "fail_closed_on_auth_failure": {
+      "default": false,
+      "title": "Fail Closed On Auth Failure",
+      "type": "boolean"
+     },
+     "real_time_revocation": {
+      "default": false,
+      "title": "Real Time Revocation",
+      "type": "boolean"
+     },
+     "per_call_authorization": {
+      "default": false,
+      "title": "Per Call Authorization",
+      "type": "boolean"
+     },
+     "sandboxed_execution": {
+      "default": false,
+      "title": "Sandboxed Execution",
+      "type": "boolean"
+     }
+    },
+    "type": "object",
+    "title": "score_guardian_agent_capabilitiesArguments"
+   },
+   "name": "score_guardian_agent_capabilities"
+  },
+  {
+   "description": "Issue a signed disclosure manifest for AI-generated content (EU AI Act Article 50 transparency). Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "generator": {
+      "title": "Generator",
+      "type": "string"
+     },
+     "model": {
+      "title": "Model",
+      "type": "string"
+     }
+    },
+    "required": [
+     "content",
+     "generator",
+     "model"
+    ],
+    "type": "object",
+    "title": "issue_content_provenance_manifestArguments"
+   },
+   "name": "issue_content_provenance_manifest"
+  },
+  {
+   "description": "Verify a content-provenance manifest against the original content, confirming the signed disclosure round-trips. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "manifest": {
+      "title": "Manifest",
+      "type": "string"
+     },
+     "content": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Content"
+     }
+    },
+    "required": [
+     "manifest"
+    ],
+    "type": "object",
+    "title": "verify_content_provenance_manifestArguments"
+   },
+   "name": "verify_content_provenance_manifest"
+  },
+  {
+   "description": "Mint a signed, short-lived agent-identity delegation token -- who authorized which agent to do what, verifiable without a round trip. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "principal": {
+      "title": "Principal",
+      "type": "string"
+     },
+     "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+     },
+     "scopes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Scopes",
+      "type": "array"
+     }
+    },
+    "required": [
+     "principal",
+     "agent_id",
+     "scopes"
+    ],
+    "type": "object",
+    "title": "mint_agent_identity_tokenArguments"
+   },
+   "name": "mint_agent_identity_token"
+  },
+  {
+   "description": "Verify an agent-identity delegation token, optionally against a required scope. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "token": {
+      "title": "Token",
+      "type": "string"
+     },
+     "required_scope": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Required Scope"
+     }
+    },
+    "required": [
+     "token"
+    ],
+    "type": "object",
+    "title": "verify_agent_identity_tokenArguments"
+   },
+   "name": "verify_agent_identity_token"
+  },
+  {
+   "description": "Check a RAG response for source hygiene and completeness -- source credibility, missing context/confidence/citations. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "source_type": {
+      "default": "web",
+      "title": "Source Type",
+      "type": "string"
+     },
+     "sources": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sources"
+     }
+    },
+    "required": [
+     "content"
+    ],
+    "type": "object",
+    "title": "verify_rag_responseArguments"
+   },
+   "name": "verify_rag_response"
+  },
+  {
+   "description": "Run a real two-proportion z-test for an A/B test -- significance, lift, and a 95% confidence interval. Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "control_conversions": {
+      "title": "Control Conversions",
+      "type": "integer"
+     },
+     "control_total": {
+      "title": "Control Total",
+      "type": "integer"
+     },
+     "treatment_conversions": {
+      "title": "Treatment Conversions",
+      "type": "integer"
+     },
+     "treatment_total": {
+      "title": "Treatment Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "control_conversions",
+     "control_total",
+     "treatment_conversions",
+     "treatment_total"
+    ],
+    "type": "object",
+    "title": "analyze_ab_testArguments"
+   },
+   "name": "analyze_ab_test"
+  },
+  {
+   "description": "Check your own platform subscription status and tier. Requires an API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "get_accountArguments"
+   },
+   "name": "get_account"
+  },
+  {
+   "description": "Your real recorded call counts per service for this billing period. Requires an API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "get_usage_summaryArguments"
+   },
+   "name": "get_usage_summary"
+  },
+  {
+   "description": "Generic fallback for any of the 23 services not covered by a dedicated tool -- same contract as the REST API's /{service}/{path} proxy. Call list_services first to see what's available and what each service's real endpoints are (via https://cainstudio.online/service/{slug}). Requires an API key.",
+   "inputSchema": {
+    "properties": {
+     "service": {
+      "title": "Service",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "method": {
+      "default": "GET",
+      "title": "Method",
+      "type": "string"
+     },
+     "body": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Body"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Query"
+     }
+    },
+    "required": [
+     "service",
+     "path"
+    ],
+    "type": "object",
+    "title": "call_serviceArguments"
+   },
+   "name": "call_service"
+  },
+  {
+   "description": "Health of the observability service (status and service name). Requires API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "get_trust_healthArguments"
+   },
+   "name": "get_trust_health"
+  },
+  {
+   "description": "Check for behavioural anomalies across this tenant's recent decisions (GET /fabric/anomalies). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "get_anomaliesArguments"
+   },
+   "name": "get_anomalies"
+  },
+  {
+   "description": "Trust record for one agent -- score, confidence and how many decisions it rests on (GET /fabric/trust-score). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "agent_id": {
+      "title": "Agent Id",
+      "type": "string"
+     },
+     "period_hours": {
+      "default": 24,
+      "title": "Period Hours",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "agent_id"
+    ],
+    "type": "object",
+    "title": "get_agent_healthArguments"
+   },
+   "name": "get_agent_health"
+  },
+  {
+   "description": "List this tenant's agent runs (call chains / trajectories), newest first (GET /fabric/trajectories). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "agent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Agent Id"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Status"
+     },
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "list_agent_runsArguments"
+   },
+   "name": "list_agent_runs"
+  },
+  {
+   "description": "Every decision in one run (call chain), in order, with each stage's verdict (GET /fabric/trajectories/{run_id}). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id"
+    ],
+    "type": "object",
+    "title": "get_run_timelineArguments"
+   },
+   "name": "get_run_timeline"
+  },
+  {
+   "description": "Trajectory of one run (call chain): the decision sequence and how it evolved (GET /fabric/trajectories/{run_id}). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id"
+    ],
+    "type": "object",
+    "title": "get_run_trajectoryArguments"
+   },
+   "name": "get_run_trajectory"
+  },
+  {
+   "description": "Causal chain of one run: the ordered decisions in the chain and the stage that decided each (GET /fabric/trajectories/{run_id}). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "run_id": {
+      "title": "Run Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "run_id"
+    ],
+    "type": "object",
+    "title": "get_causal_chainArguments"
+   },
+   "name": "get_causal_chain"
+  },
+  {
+   "description": "Search this tenant's recent decisions by text (matches tool path, agent id, verdict or decision id). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "q": {
+      "title": "Q",
+      "type": "string"
+     },
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "q"
+    ],
+    "type": "object",
+    "title": "search_observabilityArguments"
+   },
+   "name": "search_observability"
+  },
+  {
+   "description": "Behavioural anomalies for this tenant (or one agent) against its own baseline (GET /fabric/anomalies). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "agent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Agent Id"
+     }
+    },
+    "type": "object",
+    "title": "get_security_eventsArguments"
+   },
+   "name": "get_security_events"
+  },
+  {
+   "description": "This tenant's recent decisions, newest first, optionally only one verdict (e.g. BLOCKED) (GET /fabric/decisions). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "event_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Event Type"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stage"
+     },
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "observability_eventsArguments"
+   },
+   "name": "observability_events"
+  },
+  {
+   "description": "One decision with every stage, by decision_id (GET /fabric/decisions/{id}). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "event_id": {
+      "title": "Event Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "event_id"
+    ],
+    "type": "object",
+    "title": "observability_eventArguments"
+   },
+   "name": "observability_event"
+  },
+  {
+   "description": "Chronological timeline of this tenant's decisions, newest first (GET /fabric/decisions). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "observability_timelineArguments"
+   },
+   "name": "observability_timeline"
+  },
+  {
+   "description": "Agents seen in this tenant's recent decisions, with decision and blocked counts. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "observability_agentsArguments"
+   },
+   "name": "observability_agents"
+  },
+  {
+   "description": "This tenant's recent authorization decisions (GET /fabric/decisions). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "observability_decisionsArguments"
+   },
+   "name": "observability_decisions"
+  },
+  {
+   "description": "Forensics for one decision: every stage, verdict and detail (GET /fabric/decisions/{id}). Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "decision_id"
+    ],
+    "type": "object",
+    "title": "observability_decisionArguments"
+   },
+   "name": "observability_decision"
+  },
+  {
+   "description": "Signed evidence for a decision: the record signature you can verify offline (GET /fabric/decisions/{id}/signature). Without decision_id, lists recent decisions to pick from. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "decision_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Decision Id"
+     },
+     "limit": {
+      "default": 100,
+      "title": "Limit",
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "title": "observability_evidenceArguments"
+   },
+   "name": "observability_evidence"
+  },
+  {
+   "description": "Get compliance posture summary for tenant -- overall posture level, score, and finding counts. Requires API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "compliance_statusArguments"
+   },
+   "name": "compliance_status"
+  },
+  {
+   "description": "List compliance frameworks for tenant. Returns framework list. Requires API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "compliance_frameworksArguments"
+   },
+   "name": "compliance_frameworks"
+  },
+  {
+   "description": "Get specific framework details by framework_id. Returns framework with requirements. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "framework_id": {
+      "title": "Framework Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "framework_id"
+    ],
+    "type": "object",
+    "title": "compliance_frameworkArguments"
+   },
+   "name": "compliance_framework"
+  },
+  {
+   "description": "List control definitions for tenant, optionally filtered by framework. Returns controls. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "framework_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Framework Id"
+     }
+    },
+    "type": "object",
+    "title": "compliance_controlsArguments"
+   },
+   "name": "compliance_controls"
+  },
+  {
+   "description": "Get specific control definition by control_id. Returns control details. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "control_id": {
+      "title": "Control Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "control_id"
+    ],
+    "type": "object",
+    "title": "compliance_controlArguments"
+   },
+   "name": "compliance_control"
+  },
+  {
+   "description": "Evaluate a control against provided inputs. Returns evaluation verdict. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "control_id": {
+      "title": "Control Id",
+      "type": "string"
+     },
+     "inputs": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Inputs"
+     }
+    },
+    "required": [
+     "control_id"
+    ],
+    "type": "object",
+    "title": "compliance_assessArguments"
+   },
+   "name": "compliance_assess"
+  },
+  {
+   "description": "List compliance findings for tenant, optionally filtered by status and severity. Returns findings. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Status"
+     },
+     "severity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Severity"
+     }
+    },
+    "type": "object",
+    "title": "compliance_findingsArguments"
+   },
+   "name": "compliance_findings"
+  },
+  {
+   "description": "Get specific compliance finding by finding_id. Returns finding details with remediation. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "finding_id": {
+      "title": "Finding Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "finding_id"
+    ],
+    "type": "object",
+    "title": "compliance_findingArguments"
+   },
+   "name": "compliance_finding"
+  },
+  {
+   "description": "Get compliance posture calculation for tenant. Returns posture level, score, and controls status. Requires API key.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object",
+    "title": "compliance_postureArguments"
+   },
+   "name": "compliance_posture"
+  },
+  {
+   "description": "List evidence records for tenant, optionally filtered by control_id. Returns evidence. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "control_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Control Id"
+     }
+    },
+    "type": "object",
+    "title": "compliance_evidenceArguments"
+   },
+   "name": "compliance_evidence"
+  },
+  {
+   "description": "List audit packages for tenant, optionally filtered by framework. Returns packages. Requires API key.",
+   "inputSchema": {
+    "properties": {
+     "framework_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Framework Id"
+     }
+    },
+    "type": "object",
+    "title": "compliance_auditArguments"
+   },
+   "name": "compliance_audit"
+  }
+ ]
+}

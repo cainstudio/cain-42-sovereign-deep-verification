@@ -1,0 +1,101 @@
+{
+ "keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": null,
+  "ledger/verify": 200,
+  "ledger": {
+   "valid": true
+  },
+  "stats": 200
+ },
+ "mcpgate-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": null,
+  "ledger/verify": 200,
+  "ledger": {
+   "valid": true
+  },
+  "stats": 200
+ },
+ "vericoding-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": null,
+  "ledger/verify": 200,
+  "ledger": {
+   "valid": true
+  },
+  "stats": 200
+ },
+ "openclaw-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "ok-4fad84a027ea4724",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ },
+ "swarm-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "sk-8fd2b162e5cd4194",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ },
+ "vibeguard-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "vg-252da2db4ee84549",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ },
+ "memguard-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "mg-06c6c18830384e34",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ },
+ "surfguard-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "sg-7712260d2ad04a7b",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ },
+ "actuary-keystone": {
+  "samples": 200,
+  "public-key": 200,
+  "runs/latest": 200,
+  "run_id": "ak-111d1907072b4dd6",
+  "verify": {
+   "valid": true
+  },
+  "ledger/verify": 404,
+  "stats": 404
+ }
+}

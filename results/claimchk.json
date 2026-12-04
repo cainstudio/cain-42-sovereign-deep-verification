@@ -1,0 +1,46 @@
+{
+ "rfc8785": {
+  "int_float": {
+   "expected": "{\"a\":1}",
+   "got": "{\"a\":1.0}",
+   "ok": false
+  },
+  "big_exp": {
+   "expected": "{\"a\":1e+21}",
+   "got": "{\"a\":1e+21}",
+   "ok": true
+  },
+  "small_exp": {
+   "expected": "{\"a\":1e-7}",
+   "got": "{\"a\":1e-07}",
+   "ok": false
+  },
+  "frac": {
+   "expected": "{\"a\":0.000001}",
+   "got": "{\"a\":1e-06}",
+   "ok": false
+  },
+  "utf16_order": {
+   "expected": "{\"\ud83d\ude00\":1,\"\ufb33\":2}",
+   "got": "{\"\\ufb33\":2,\"\\ud83d\\ude00\":1}",
+   "ok": false
+  },
+  "non_ascii_literal": {
+   "expected": "{\"a\":\"\u20ac\"}",
+   "got": "{\"a\":\"\\u20ac\"}",
+   "ok": false
+  },
+  "control_escape": {
+   "expected": "{\"a\":\"\\u000f\"}",
+   "got": "{\"a\":\"\\u000f\"}",
+   "ok": true
+  },
+  "neg_zero": {
+   "expected": "{\"a\":0}",
+   "got": "{\"a\":-0.0}",
+   "ok": false
+  }
+ },
+ "canonical_impl_head": "",
+ "merkle_symbols": []
+}

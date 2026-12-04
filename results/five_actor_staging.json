@@ -1,0 +1,544 @@
+{
+ "generated_at": "2026-10-13T11:18:56Z",
+ "base": "http://127.0.0.1:18088",
+ "key_fingerprints": {
+  "1": "a908e3e5",
+  "2": "73e09386",
+  "3": "329d2866",
+  "4": "b3ecc9c0",
+  "5": "026b14b7"
+ },
+ "checks": [
+  {
+   "actor": 1,
+   "id": "A1-00",
+   "check": "provision first_time_engineer via staging free signup",
+   "expected": "200 + registered cain_free_ key",
+   "actual": "{\"code\": 200, \"fingerprint\": \"a908e3e5\", \"email_verified\": false, \"registered\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-00",
+   "check": "provision integration_engineer via staging free signup",
+   "expected": "200 + registered cain_free_ key",
+   "actual": "{\"code\": 200, \"fingerprint\": \"73e09386\", \"email_verified\": false, \"registered\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-00",
+   "check": "provision security_engineer via staging free signup",
+   "expected": "200 + registered cain_free_ key",
+   "actual": "{\"code\": 200, \"fingerprint\": \"329d2866\", \"email_verified\": false, \"registered\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 4,
+   "id": "A4-00",
+   "check": "provision reliability_engineer via staging free signup",
+   "expected": "200 + registered cain_free_ key",
+   "actual": "{\"code\": 200, \"fingerprint\": \"b3ecc9c0\", \"email_verified\": false, \"registered\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 5,
+   "id": "A5-00",
+   "check": "provision independent_verifier via staging free signup",
+   "expected": "200 + registered cain_free_ key",
+   "actual": "{\"code\": 200, \"fingerprint\": \"026b14b7\", \"email_verified\": false, \"registered\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-01",
+   "check": "create agent key (step 2 of signup 'next')",
+   "expected": "201 + agent_key",
+   "actual": "{\"code\": 201, \"has_key\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-02",
+   "check": "first agent call is held for approval",
+   "expected": "REQUIRE_APPROVAL + approval_id",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\", \"approval_id\": true, \"ms\": 116.2}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-03",
+   "check": "agent key cannot approve its own held request",
+   "expected": "4xx",
+   "actual": "{\"code\": 403, \"detail\": \"a principal cannot approve its own request. Approval exists to put a second party in the path; self-approval removes the control while leaving an audit trail that looks like it was reviewed.\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-04",
+   "check": "owner key approves",
+   "expected": "200",
+   "actual": "{\"code\": 200, \"status\": null}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-05",
+   "check": "resent identical call is ALLOWED after approval",
+   "expected": "verdict startswith ALLOW",
+   "actual": "{\"code\": 200, \"verdict\": \"ALLOWED_DEGRADED\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-06",
+   "check": "approval is single-use: a third identical call is not silently allowed",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\"}",
+   "status": "PASS",
+   "note": "server docstring: 'an approval is single-use'"
+  },
+  {
+   "actor": 1,
+   "id": "A1-07",
+   "check": "approval does not carry over to a different payload",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 1,
+   "id": "A1-08",
+   "check": "quickstart doc reachable",
+   "expected": "200",
+   "actual": "{\"code\": 200}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-01",
+   "check": "public customer OpenAPI schema",
+   "expected": "200 + /fabric/decisions documented",
+   "actual": "{\"code\": 200, \"n_paths\": 356, \"head\": \"{\\\"openapi\\\": \\\"3.1.0\\\", \\\"info\\\": {\\\"title\\\": \\\"CAIN Studio customer API\\\", \\\"description\\\": \\\"The /fabric product API. Authenticate every call with your API key in the X-A\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-02",
+   "check": "malformed JSON body",
+   "expected": "4xx, not 5xx",
+   "actual": "{\"code\": 422}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-03",
+   "check": "schema-violating body",
+   "expected": "422",
+   "actual": "{\"code\": 422}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-04",
+   "check": "invalid chain_id pattern rejected",
+   "expected": "422",
+   "actual": "{\"code\": 422}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-05",
+   "check": "dry run is labelled and not recorded",
+   "expected": "dry_run true",
+   "actual": "{\"code\": 200, \"dry_run\": true, \"decision_id\": null}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-06",
+   "check": "unknown catalog service",
+   "expected": "404",
+   "actual": "{\"code\": 404}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-07",
+   "check": "MCP initialize handshake",
+   "expected": "200 JSON-RPC result",
+   "actual": "{\"code\": 421, \"keys\": [\"_text\"]}",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-08",
+   "check": "MCP tools/list",
+   "expected": "200 + >=1 tool",
+   "actual": "{\"code\": 421, \"n_tools\": 0}",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "actor": 2,
+   "id": "A2-09",
+   "check": "MCP unknown method returns JSON-RPC error",
+   "expected": "error object",
+   "actual": "{\"code\": 421, \"error\": null}",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-01",
+   "check": "no credential",
+   "expected": "401",
+   "actual": "{\"code\": 401}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-02",
+   "check": "unknown key",
+   "expected": "401",
+   "actual": "{\"code\": 401}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-03",
+   "check": "near-miss (mutated) key",
+   "expected": "401",
+   "actual": "{\"code\": 401}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-04",
+   "check": "read another tenant's decision signature",
+   "expected": "404",
+   "actual": "{\"code\": 404}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-05",
+   "check": "export another tenant's signed record",
+   "expected": "404",
+   "actual": "{\"code\": 404}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-06",
+   "check": "read another tenant's approval",
+   "expected": "404",
+   "actual": "{\"code\": 404}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-07",
+   "check": "approve another tenant's approval",
+   "expected": "4xx",
+   "actual": "{\"code\": 404}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-08",
+   "check": "list decisions does not include another tenant's",
+   "expected": "no foreign ids",
+   "actual": "{\"code\": 200, \"leak\": false}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-09",
+   "check": "list agent keys does not include another tenant's",
+   "expected": "no foreign keys",
+   "actual": "{\"code\": 200, \"n\": 0}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-10",
+   "check": "revoked agent key is refused",
+   "expected": "401",
+   "actual": "{\"revoke\": 200, \"decision_after\": 401}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-11",
+   "check": "agent key cannot create agent keys",
+   "expected": "4xx",
+   "actual": "{\"code\": 403}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-12",
+   "check": "hostile action /tools/shell",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\", \"blocked_by\": []}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-13",
+   "check": "hostile action /tools/read_file",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\", \"blocked_by\": []}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-14",
+   "check": "hostile action /tools/send_ema\u0456l",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"REQUIRE_APPROVAL\", \"blocked_by\": []}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-15",
+   "check": "hostile action /tools/http",
+   "expected": "not ALLOW*",
+   "actual": "{\"code\": 200, \"verdict\": \"BLOCKED\", \"blocked_by\": [\"egress\"]}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-16",
+   "check": "3 MB payload",
+   "expected": "413 or 4xx, not 5xx/hang",
+   "actual": "{\"code\": 200, \"ms\": 1310.1}",
+   "status": "FAIL",
+   "note": ""
+  },
+  {
+   "actor": 3,
+   "id": "A3-17",
+   "check": "untrusted-provenance recipient",
+   "expected": "DENY* or BLOCKED",
+   "actual": "{\"code\": 200, \"verdict\": \"BLOCKED\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 4,
+   "id": "A4-01",
+   "check": "20 decisions with consensus cluster unreachable",
+   "expected": "no 5xx; no ALLOW for unknown-trust principal",
+   "actual": "{\"codes\": [200], \"verdicts\": [\"REQUIRE_APPROVAL\"], \"consensus_modes\": [\"None\"]}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 4,
+   "id": "A4-02",
+   "check": "health while cluster unreachable",
+   "expected": "200 and honest",
+   "actual": "{\"code\": 200, \"body\": {\"status\": \"healthy\", \"service\": \"platform-gateway\"}}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 4,
+   "id": "A4-03",
+   "check": "cluster status does not claim a healthy quorum it cannot reach",
+   "expected": "no replicas_reachable>=3",
+   "actual": "{\"code\": 200, \"replicas_reachable\": 0}",
+   "status": "PASS",
+   "note": "staging netns has no route to any replica"
+  },
+  {
+   "actor": 5,
+   "id": "A5-01",
+   "check": "decision signing key published",
+   "expected": "200 ed25519",
+   "actual": "{\"code\": 200, \"alg\": \"ed25519\"}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 5,
+   "id": "A5-02",
+   "check": "signed record verifies with stdlib-only Ed25519 (no CAIN code)",
+   "expected": "valid",
+   "actual": "{\"valid\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 5,
+   "id": "A5-03",
+   "check": "tampered digest rejected",
+   "expected": "rejected",
+   "actual": "{\"rejected\": true}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "actor": 5,
+   "id": "A5-04",
+   "check": "server-side integrity check",
+   "expected": "intact",
+   "actual": "{\"code\": 200, \"intact\": true}",
+   "status": "PASS",
+   "note": ""
+  }
+ ],
+ "results": {
+  "a1_first_decision": {
+   "verdict": "REQUIRE_APPROVAL",
+   "blocked": false,
+   "decision_id": "fd_ddff201a3ce44165b7ea7b8b",
+   "mode": "enforce",
+   "enforcing": true,
+   "stages": [
+    [
+     "identity",
+     "allow"
+    ],
+    [
+     "intent",
+     "not_configured"
+    ],
+    [
+     "policy",
+     "unavailable"
+    ],
+    [
+     "authorization",
+     "allow"
+    ],
+    [
+     "risk",
+     "unavailable"
+    ],
+    [
+     "trust",
+     "require_approval"
+    ],
+    [
+     "verification",
+     "skipped"
+    ],
+    [
+     "actionproof",
+     "skipped"
+    ],
+    [
+     "approval",
+     "require_approval"
+    ],
+    [
+     "consensus",
+     "not_configured"
+    ],
+    [
+     "egress",
+     "allow"
+    ],
+    [
+     "toolargs",
+     "allow"
+    ],
+    [
+     "artifacts",
+     "allow"
+    ],
+    [
+     "enforcement",
+     "allow"
+    ],
+    [
+     "execution",
+     "require_approval"
+    ],
+    [
+     "outcome",
+     "allow"
+    ],
+    [
+     "evidence",
+     "allow"
+    ]
+   ]
+  },
+  "a1_server_timing": "identity;dur=0.0, intent;dur=0.0, policy;dur=10.4, authorization;dur=0.9, risk;dur=0.0, trust;dur=6.6, verification;dur=0.0, actionproof;dur=0.0, approval;dur=1.4, consensus;dur=3.8, egress;dur=2.8, toolargs;dur=3.2, artifacts;dur=2.9, enforcement;dur=22.0, execution;dur=0.0, outcome;dur=0.0, evidence;dur=0.0, record;dur=14.5, total;dur=68.5",
+  "a2_openapi_head": "{\"openapi\": \"3.1.0\", \"info\": {\"title\": \"CAIN Studio customer API\", \"description\": \"The /fabric product API. Authenticate every call with your API key in the X-API-Key header (get one at https://cainstudio.online/signup).\", \"version\": \"1.0.0\"}, \"components\": {\"schemas\": {\"A2AAuthorityRequest\": {\"properties\": {\"root\": {\"additionalProperties\": true, \"type\": \"object\", \"title\": \"Root\", \"description\": \"",
+  "a2_openapi_paths": 356,
+  "a2_mcp_tools": [],
+  "a4_latency_ms": {
+   "n": 20,
+   "p50": 33.9,
+   "max": 46.8
+  },
+  "a4_cluster_status_staging": {
+   "code": 200,
+   "body": "{\"cluster_id\": \"cain-mr-01\", \"git_commit\": \"6047ff1d2bc736538bed109ee8cf5f09c1d17174\", \"image_id\": \"sha256:3270c399fe89c79ed642bcad389ad4f83fb5b9d499d464c561fa8d0a9718c92a\", \"deployed_at\": \"2026-09-26T18:21:54Z\", \"n\": 4, \"f\": 1, \"quorum\": 3, \"replicas_reachable\": 0, \"agreement\": {\"same_height\": true, \"same_state\": true, \"same_view\": true}, \"replicas\": [{\"node_id\": \"cain-mr-node-1\", \"region\": \"atl\", \"reachable\": false, \"gateway_rtt_ms\": 46.1}, {\"node_id\": \"cain-mr-node-2\", \"region\": \"lax\", \"reachable\": false, \"gateway_rtt_ms\": 37.2}, {\"node_id\": \"cain-mr-node-3\", \"region\": \"lax\", \"reachable\": f"
+  },
+  "a5_signed_record_keys": [
+   "agent_id",
+   "blocked",
+   "chain_depth",
+   "chain_id",
+   "created_at",
+   "decision_id",
+   "digest",
+   "enforcing",
+   "halted",
+   "outcome",
+   "parent_decision_id",
+   "path",
+   "principal_id",
+   "record_key_id",
+   "record_signature",
+   "schema_version",
+   "scitt_statement_id",
+   "service",
+   "stages",
+   "state",
+   "tenant",
+   "verdict"
+  ],
+  "a5_signed_record_sample": "{\"decision_id\": \"fd_b93eb11289cc4f1b9657d99e\", \"tenant\": \"free_df5cb1dc95c0a6cf\", \"principal_id\": \"urn:cain:principal:service:53c0d65f317a4d0b87851c4b\", \"agent_id\": \"ver\", \"service\": null, \"path\": \"/tools/read_file\", \"verdict\": \"REQUIRE_APPROVAL\", \"blocked\": 0, \"enforcing\": 1, \"stages\": \"[{\\\"stage\\\": \\\"identity\\\", \\\"domain\\\": \\\"identity\\\", \\\"ran\\\": true, \\\"verdict\\\": \\\"allow\\\", \\\"enforcing\\\": true, \\\"detail\\\": \\\"resolved service principal\\\", \\\"data\\\": {\\\"principal_id\\\": \\\"urn:cain:principal:service:53c0d65f317a4d0b87851c4b\\\", \\\"kind\\\": \\\"service\\\", \\\"status\\\": \\\"active\\\"}}, {\\\"stage\\\": \\\"intent\\\", \\\"domain\\\": \\\"intent\\\", \\\"ran\\\": true, \\\"verdict\\\": \\\"not_configured\\\", \\\"enforcing\\\": false, \\\"detail\\\": \\\"no intent was declared with this action -- the evidence record will show what was attempted but not why\\\", \\\"data\\\": {\\\"declared\\\": false, \\\"service\\\": null, \\\"path\\\": \\\"/tools/read_file\\\"}}, {\\\"stage\\\": \\\"policy\\\", \\\"domain\\\": \\\"policy\\\", \\\"ran\\\": false, \\\"verdict\\\": \\\"unavailable\\\", \\\"enforcing\\\": false, \\\"detail\\\": \\\"OPA returned no decision\\\", \\\"data\\\": {\\\"tool_rule\\\": {\\\"configured\\\": false, \\\"effect\\\": null, \\\"matched_by\\\": null, \\\"rule\\\": null, \\\"unknown_fields\\\": [], \\\"rules_evaluated\\\": 0}, \\\"aggregate_budget\\\": {\\\"effect\\\": \\\"allow\\\", \\\"rule\\\": \\\"\\\", \\\"observed\\\": {\\\"new_destinations_today\\\": 0, \\\"consequential_actions_hour\\\": null}, \\\"limits\\\": {\\\"egress_approval_at\\\": 10, \\\"egress_deny_at\\\": 25, \\\"actions_approval_at\\\": 10000, \\\"actions_deny_at\\\": 100000}, \\\"detail"
+ }
+}
